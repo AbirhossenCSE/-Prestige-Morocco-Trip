@@ -12,22 +12,53 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { SITE } from "@/lib/site";
+
+const ROOT_TITLE = "Prestige Morocco Trip | Morocco Tours, Day Trips & Private Transfers";
+const ROOT_DESCRIPTION =
+  "Personalized Morocco tours, day trips, airport transfers and private transportation from Marrakech and Casablanca with Prestige Morocco Trip.";
+
+const ORGANIZATION_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: SITE.name,
+  url: SITE.url,
+  telephone: "+212666395574",
+  email: SITE.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "7-23 Rue de La Kasbah",
+    addressLocality: "Marrakesh",
+    postalCode: "40000",
+    addressCountry: "MA",
+  },
+  sameAs: [SITE.facebook, SITE.instagram],
+});
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="bg-muted">
+      <div className="container-site flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
+        <p className="text-8xl font-semibold text-primary">404</p>
+        <h1 className="mt-4 text-3xl font-semibold">Page not found</h1>
+        <p className="mt-3 max-w-md text-lg text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
-        <div className="mt-6">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-7 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
+          </Link>
+          <Link
+            to="/tours-and-trips"
+            className="inline-flex h-12 items-center justify-center rounded-md bg-secondary px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
+          >
+            Explore Tours
           </Link>
         </div>
       </div>
@@ -81,22 +112,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: ROOT_TITLE },
+      { name: "description", content: ROOT_DESCRIPTION },
+      { name: "author", content: SITE.name },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:title", content: ROOT_TITLE },
+      { property: "og:description", content: ROOT_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{ type: "application/ld+json", children: ORGANIZATION_LD }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -123,8 +158,19 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </main>
+      <SiteFooter />
+      <WhatsAppButton />
     </QueryClientProvider>
   );
 }
