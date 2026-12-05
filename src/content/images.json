@@ -275,9 +275,9 @@
   "h": 345
  },
  "logo": {
-  "url": "/__l5e/assets-v1/5adfc8e7-7e7b-4aaf-8c1a-f88a0f9c6a7b/logo.png",
-  "w": 320,
-  "h": 180
+  "url": "/__l5e/assets-v1/02304db0-e720-4b37-a662-0edc8d65c6c9/logo-dark.png",
+  "w": 319,
+  "h": 177
  },
  "prado-1": {
   "url": "/__l5e/assets-v1/7a48be66-2702-4057-a4e7-219e0d9785a4/prado-1.webp",
@@ -383,5 +383,10 @@
   "url": "/__l5e/assets-v1/0a91f35d-ff11-4519-8b47-4e9a395e6b9e/vito-5.webp",
   "w": 317,
   "h": 317
+ },
+ "logo-white": {
+  "url": "/__l5e/assets-v1/1eff4e68-c232-49f1-9ec8-88ab76f910ff/logo-white.png",
+  "w": 319,
+  "h": 177
  }
 }

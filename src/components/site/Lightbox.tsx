@@ -4,10 +4,16 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { cn } from "@/lib/utils";
 import { SiteImg } from "./SiteImg";
 
-type Props = { images: { name: string; alt: string }[]; className?: string; layout?: "feature" | "grid" };
+type Props = {
+  images: { name: string; alt: string }[];
+  className?: string;
+  layout?: "feature" | "grid";
+  /** Shape of the large first photo; use a narrow one for small originals so they stay sharp. */
+  featureClass?: string;
+};
 
 /** Photo gallery with a fullscreen viewer: arrows, keyboard and swipe. */
-export function Lightbox({ images, className, layout = "feature" }: Props) {
+export function Lightbox({ images, className, layout = "feature", featureClass = "aspect-[16/10] w-full" }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const touchX = useRef<number | null>(null);
   const count = images.length;
@@ -47,7 +53,7 @@ export function Lightbox({ images, className, layout = "feature" }: Props) {
     <div className={className}>
       {layout === "feature" ? (
         <div className="space-y-3">
-          {thumb(first, 0, "aspect-[16/10] w-full", true)}
+          {thumb(first, 0, featureClass, true)}
           {rest.length > 0 && (
             <div className="grid grid-cols-4 gap-3">{rest.map((img, i) => thumb(img, i + 1, "aspect-square"))}</div>
           )}

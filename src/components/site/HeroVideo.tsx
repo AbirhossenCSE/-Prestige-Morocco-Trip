@@ -12,6 +12,8 @@ export function HeroVideo() {
   useEffect(() => {
     const video = ref.current;
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // React does not reliably set the muted attribute, and browsers only autoplay muted video.
+    video.muted = true;
     video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }, []);
 

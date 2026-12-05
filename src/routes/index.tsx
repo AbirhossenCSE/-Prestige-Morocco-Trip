@@ -9,7 +9,7 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { SiteImg } from "@/components/site/SiteImg";
 import { Testimonials } from "@/components/site/Testimonials";
 import { TourCard } from "@/components/site/TourCard";
-import { CATEGORIES, destinations, TOURS } from "@/lib/catalog";
+import { CATEGORIES, destinations, image, TOURS } from "@/lib/catalog";
 import { EXCELLENCE, HERO, SERVICES, SITE, VEHICLES, whatsappLink, WHO_WE_ARE } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 import blogData from "@/content/blog.json";
@@ -28,7 +28,9 @@ const EXCELLENCE_ICONS = [Heart, MapPinned, Compass, ShieldCheck];
 
 // Two multi-day programs from each category, so every part of the catalogue is represented.
 const FEATURED = CATEGORIES.flatMap((c) =>
-  TOURS.filter((t) => t.category === c.id && t.type === "tour").slice(0, 2),
+  TOURS.filter(
+    (t) => t.category === c.id && t.type === "tour" && (image(t.image)?.w ?? 0) >= 700,
+  ).slice(0, 2),
 );
 const DAY_TRIPS = TOURS.filter((t) => t.type === "day-trip");
 const TOP_DESTINATIONS = destinations()

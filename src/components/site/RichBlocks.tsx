@@ -28,7 +28,7 @@ export function RichBlocks({ blocks }: { blocks: Block[] }) {
     if (b.t === "h2") out.push(<h2 key={i} className="mt-10 text-2xl font-semibold text-foreground md:text-3xl">{b.text}</h2>);
     else if (b.t === "h3") out.push(<h3 key={i} className="mt-8 text-xl font-semibold text-foreground md:text-2xl">{b.text}</h3>);
     else if (b.t === "p") out.push(<p key={i} className="my-4">{b.text}</p>);
-    else out.push(<SiteImg key={i} name={b.src} alt={b.alt} className="my-6 max-h-[36rem] w-full rounded-xl" sizes="(min-width: 900px) 800px, 100vw" />);
+    else if (b.t === "img") out.push(<SiteImg key={i} name={b.src} alt={b.alt} className="my-6 max-h-[36rem] w-full rounded-xl" sizes="(min-width: 900px) 800px, 100vw" />);
   });
   flush("ul-end");
   return <div className="text-lg leading-relaxed text-muted-foreground">{out}</div>;

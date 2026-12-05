@@ -10,13 +10,13 @@ const linkClass = "text-secondary-foreground/80 transition-colors hover:text-pri
 export function SiteFooter() {
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="container-site grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1fr]">
+      <div className="container-site grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.15fr_1.35fr]">
         <div>
           <Link to="/" aria-label={`${SITE.name} home`} className="inline-block">
             <SiteImg
-              name="logo"
+              name="logo-white"
               alt={SITE.name}
-              className="h-24 w-auto bg-transparent object-contain brightness-0 invert"
+              className="h-24 w-auto bg-transparent object-contain"
             />
           </Link>
           <p className="mt-4 leading-relaxed text-secondary-foreground/80">
@@ -103,7 +103,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-secondary-foreground/15">
-        <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-sm text-secondary-foreground/75 sm:flex-row">
+        <div className="container-site flex flex-col items-center justify-between gap-2 py-5 pr-16 text-sm text-secondary-foreground/75 sm:flex-row">
           <p>Copyright ©2025 Prestige Morocco Trip. All rights reserved.</p>
           <ul className="flex gap-5">
             <li><Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link></li>

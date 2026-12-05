@@ -44,7 +44,7 @@ export function TourCard({ tour }: { tour: Tour }) {
             {tour.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-muted-foreground">{tour.overview}</p>
+        <div className="flex-1"><p className="mt-2 line-clamp-3 text-muted-foreground">{tour.overview}</p></div>
         <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-4 text-[0.95rem]">
           <div className="flex items-center gap-1.5">
             <Clock className="size-4 text-gold-deep" aria-hidden="true" />

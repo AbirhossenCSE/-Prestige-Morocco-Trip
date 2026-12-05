@@ -8,7 +8,7 @@ import { Lightbox } from "@/components/site/Lightbox";
 import { PageHero } from "@/components/site/PageHero";
 import { Stepper } from "@/components/site/Stepper";
 import { TourCard } from "@/components/site/TourCard";
-import { CATEGORY_LABEL, getCategory, getTour, TOURS, type Tour } from "@/lib/catalog";
+import { CATEGORY_LABEL, getCategory, getTour, image, TOURS, type Tour } from "@/lib/catalog";
 import { SITE, whatsappLink } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
@@ -116,13 +116,15 @@ function TourPage() {
     { id: "highlights", label: "Highlights", show: tour.highlights.length > 0 },
   ].filter((s) => s.show);
   const multiDay = tour.itinerary.some((i) => i.day);
+  // A few original photos are small; show those at their own size instead of stretching them.
+  const smallPhoto = (image(tour.image)?.w ?? 0) < 700;
 
   return (
     <div className="pb-20 lg:pb-0">
       <PageHero
         compact
         title={tour.title}
-        image={tour.image}
+        {...(smallPhoto ? {} : { image: tour.image })}
         crumbs={[
           { label: "Tours & Day Trips", to: "/tours-and-trips" },
           { label: category.navLabel, to: category.to },
@@ -131,7 +133,10 @@ function TourPage() {
       />
       <div className="container-site grid gap-10 py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:py-16">
         <div className="min-w-0">
-          <Lightbox images={[{ name: tour.image, alt: tour.title }]} />
+          <Lightbox
+            images={[{ name: tour.image, alt: tour.title }]}
+            {...(smallPhoto ? { featureClass: "aspect-[3/5] w-full max-w-[15rem]" } : {})}
+          />
 
           <dl className="mt-6 grid gap-4 rounded-xl bg-muted p-5 sm:grid-cols-3">
             <div className="flex items-center gap-3">

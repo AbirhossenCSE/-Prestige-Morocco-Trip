@@ -228,7 +228,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="container-site flex h-20 items-center justify-between gap-4 lg:h-24">
           <Link to="/" aria-label={`${SITE.name} home`} className="shrink-0">
             <SiteImg
@@ -284,8 +284,8 @@ export function SiteHeader() {
         <div
           id="mobile-menu"
           className={cn(
-            "fixed inset-x-0 bottom-0 top-[calc(5rem+1px)] z-40 overflow-y-auto bg-background transition-[opacity,transform] duration-300 xl:hidden lg:top-[calc(6rem+1px)]",
-            menuOpen ? "translate-x-0 opacity-100" : "pointer-events-none invisible translate-x-4 opacity-0",
+            "absolute inset-x-0 top-full z-40 h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background transition-[opacity,transform] duration-300 lg:h-[calc(100dvh-6rem)] xl:hidden",
+            menuOpen ? "translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0",
           )}
         >
           <nav aria-label="Mobile" className="container-site py-4">
