@@ -283,6 +283,36 @@ export const TRANSFERS = [
 
 export const TRANSFER_PRICE = "From 15 EUR";
 
+export const TARGET_SERVICES = [
+  {
+    id: "marrakech-airport-transfers",
+    badge: "Airport Pickup",
+    title: "Marrakech Airport Transfers",
+    text: "Private, punctual transfers between Marrakech Menara Airport (RAK) and your hotel or riad with meet & greet, luggage help, and A/C vehicles.",
+    image: "transfer-marrakech",
+    cta: "Book Airport Transfer",
+    to: "/airport-transfers" as const,
+  },
+  {
+    id: "day-trips-from-marrakech",
+    badge: "1-Day Excursions",
+    title: "Day Trips from Marrakech",
+    text: "Guided full-day escapes from Marrakech to the Atlas Mountains, Ourika Valley, Ouzoud Waterfalls, Ait Ben Haddou, and Essaouira.",
+    image: "svc-daytrips",
+    cta: "Explore Day Trips",
+    to: "/tours-programs-day-trips-from-marrakech" as const,
+  },
+  {
+    id: "morocco-tours",
+    badge: "Multi-Day Programs",
+    title: "Morocco Tours",
+    text: "Custom private multi-day tours across Morocco's imperial cities, Sahara Desert dunes, Kasbahs, and coastal highlights with local drivers.",
+    image: "svc-touring",
+    cta: "Browse Morocco Tours",
+    to: "/tours-and-trips" as const,
+  },
+] as const;
+
 // Listed on the original "Book online" page.
 export const ONLINE_SERVICES = [
   {

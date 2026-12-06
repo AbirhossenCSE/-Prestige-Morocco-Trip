@@ -55,6 +55,8 @@
     "@wix/astro": "^3.1.4",
     "@wix/astro-wix-hosting-adapter": "^3.0.5",
     "@wix/cli": "^1.2.22",
+    "@wix/data": "^1.0.555",
+    "@wix/essentials": "^1.0.15",
     "astro": "^7.4.14",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -79,6 +81,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^22.16.5",

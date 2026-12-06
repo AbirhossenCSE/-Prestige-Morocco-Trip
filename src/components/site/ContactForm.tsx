@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitContact } from "@/lib/inquiries.functions";
@@ -15,8 +14,7 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const send = useServerFn(submitContact);
-  const inquiry = useInquiry<ContactInput>(send);
+  const inquiry = useInquiry<ContactInput>(submitContact);
 
   if (inquiry.done) {
     return (

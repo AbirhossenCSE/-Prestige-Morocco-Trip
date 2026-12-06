@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Compass, Heart, MapPinned, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/site/CtaBanner";
+import { HeroTransferForm } from "@/components/site/HeroTransferForm";
 import { HeroVideo } from "@/components/site/HeroVideo";
 import { HomeSearch } from "@/components/site/HomeSearch";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -10,7 +11,7 @@ import { SiteImg } from "@/components/site/SiteImg";
 import { Testimonials } from "@/components/site/Testimonials";
 import { TourCard } from "@/components/site/TourCard";
 import { CATEGORIES, destinations, image, TOURS } from "@/lib/catalog";
-import { EXCELLENCE, HERO, SERVICES, SITE, VEHICLES, whatsappLink, WHO_WE_ARE } from "@/lib/site";
+import { EXCELLENCE, HERO, SERVICES, SITE, TARGET_SERVICES, VEHICLES, whatsappLink, WHO_WE_ARE } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 import blogData from "@/content/blog.json";
 
@@ -49,20 +50,44 @@ function formatDate(iso: string) {
 function Index() {
   return (
     <>
-      <section className="relative isolate flex min-h-[34rem] items-center overflow-hidden text-secondary-foreground md:min-h-[40rem]">
+      <section className="relative isolate flex min-h-[36rem] items-center overflow-hidden text-secondary-foreground md:min-h-[42rem]">
         <HeroVideo />
-        <div className="absolute inset-0 -z-10 bg-navy-deep/45" />
-        <div className="container-site flex flex-col items-center pb-28 pt-16 text-center">
-          <h1 className="animate-rise max-w-4xl text-balance text-4xl font-semibold leading-tight md:text-6xl">
-            {HERO.title}
-          </h1>
-          <div className="animate-rise mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild size="xl">
-              <Link to="/booking">{HERO.cta}</Link>
-            </Button>
-            <Button asChild size="xl" variant="onDark">
-              <Link to="/tours-and-trips">Explore Tours</Link>
-            </Button>
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep/85 via-navy-deep/55 to-navy-deep/40" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-deep/75 via-transparent to-navy-deep/30" />
+        <div className="container-site grid items-center gap-10 pb-28 pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-16">
+          <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+            <span className="animate-rise mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-navy-deep/45 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary backdrop-blur-xs">
+              <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+              Prestige Morocco Trip · Private Travel
+            </span>
+            <h1 className="animate-rise max-w-2xl text-balance text-3xl font-semibold leading-[1.12] tracking-tight drop-shadow-sm sm:text-4xl md:text-5xl xl:text-[3.35rem]">
+              {HERO.title}
+            </h1>
+            <div className="animate-rise mt-7 flex flex-wrap justify-center gap-3.5 lg:justify-start">
+              <Button asChild size="xl" className="shadow-lg shadow-primary/25">
+                <Link to="/booking">{HERO.cta}</Link>
+              </Button>
+              <Button asChild size="xl" variant="onDark" className="backdrop-blur-xs">
+                <Link to="/tours-and-trips">Explore Tours</Link>
+              </Button>
+            </div>
+            <ul className="animate-rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-secondary-foreground/85 sm:text-sm lg:justify-start">
+              <li className="inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Meet &amp; Greet at Arrivals
+              </li>
+              <li className="inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Flight Tracking Included
+              </li>
+              <li className="inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                24/7 Luxury Fleet
+              </li>
+            </ul>
+          </div>
+          <div className="lg:col-span-6">
+            <HeroTransferForm />
           </div>
         </div>
       </section>
@@ -70,6 +95,56 @@ function Index() {
       <div className="container-site relative z-10 -mt-20 md:-mt-12">
         <HomeSearch />
       </div>
+
+      <section className="bg-muted pb-20 pt-16 lg:pb-24 lg:pt-20">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Our Core Services"
+            title="Signature Experiences in Morocco"
+            align="center"
+            text="Start with our three most requested private travel services in Marrakech and across Morocco."
+          />
+          <ul className="grid gap-7 md:grid-cols-3">
+            {TARGET_SERVICES.map((item) => (
+              <li key={item.id}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card transition-shadow hover:shadow-float">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <SiteImg
+                      name={item.image}
+                      alt={item.title}
+                      className="size-full transition-transform duration-500 group-hover:scale-105"
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-navy-deep/85 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-xs">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">{item.text}</p>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                      <Link
+                        to={item.to}
+                        className="inline-flex items-center gap-1.5 font-medium text-gold-deep underline-offset-4 hover:underline"
+                      >
+                        {item.cta} <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                      <a
+                        href={whatsappLink(item.title)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[0.95rem] font-medium underline-offset-4 hover:underline"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-24">
         <div>

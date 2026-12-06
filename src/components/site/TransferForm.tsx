@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitBooking } from "@/lib/inquiries.functions";
@@ -26,8 +25,7 @@ export function TransferForm({ initialTransfer }: { initialTransfer?: string | u
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const send = useServerFn(submitBooking);
-  const inquiry = useInquiry<BookingInput>(send);
+  const inquiry = useInquiry<BookingInput>(submitBooking);
   const transfer = TRANSFERS.find((t) => t.id === transferId);
 
   function onSubmit() {

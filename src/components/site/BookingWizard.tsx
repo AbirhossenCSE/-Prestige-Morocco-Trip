@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,8 +39,7 @@ export function BookingWizard({ options = SERVICE_OPTIONS, initialService, initi
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const send = useServerFn(submitBooking);
-  const inquiry = useInquiry<BookingInput>(send);
+  const inquiry = useInquiry<BookingInput>(submitBooking);
   const option = getServiceOption(serviceId);
   const groups = useMemo(() => groupedOptions(options), [options]);
   const showDropoff = option?.kind === "transfer" || option?.kind === "service";

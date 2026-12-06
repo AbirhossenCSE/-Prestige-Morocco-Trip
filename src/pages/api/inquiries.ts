@@ -1,11 +1,14 @@
 import type { APIRoute } from "astro";
+import { items } from "@wix/data";
+import { auth } from "@wix/essentials";
 import { bookingSchema, contactSchema } from "@/lib/inquiry-schema";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 const FAILED = {
   ok: false,
   error: "We could not save your request. Please try again or contact us by phone or WhatsApp.",
 };
+
+const insertElevated = auth.elevate(items.insert);
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -16,25 +19,21 @@ export const POST: APIRoute = async ({ request }) => {
       if (data.website) {
         return Response.json({ ok: true });
       }
-      const { error } = await supabaseAdmin.from("booking_requests").insert({
+      await insertElevated("BookingRequests", {
         kind: data.kind,
         service: data.service,
-        travel_date: data.travelDate ?? null,
+        travelDate: data.travelDate ?? "",
         adults: data.adults,
         children: data.children,
-        pickup_location: data.pickup || null,
-        dropoff_location: data.dropoff || null,
-        full_name: data.fullName,
+        pickupLocation: data.pickup ?? "",
+        dropoffLocation: data.dropoff ?? "",
+        fullName: data.fullName,
         email: data.email,
         phone: data.phone,
-        country: data.country || null,
-        message: data.message || null,
-        details: data.details ?? {},
+        country: data.country ?? "",
+        message: data.message ?? "",
+        details: data.details ? JSON.stringify(data.details) : "",
       });
-      if (error) {
-        console.error("booking_requests insert failed", error.message);
-        return Response.json(FAILED, { status: 500 });
-      }
       return Response.json({ ok: true });
     }
 
@@ -43,23 +42,19 @@ export const POST: APIRoute = async ({ request }) => {
       if (data.website) {
         return Response.json({ ok: true });
       }
-      const { error } = await supabaseAdmin.from("contact_submissions").insert({
-        full_name: data.fullName,
+      await insertElevated("ContactSubmissions", {
+        fullName: data.fullName,
         email: data.email,
-        phone: data.phone || null,
-        subject: data.subject || null,
+        phone: data.phone ?? "",
+        subject: data.subject ?? "",
         message: data.message,
       });
-      if (error) {
-        console.error("contact_submissions insert failed", error.message);
-        return Response.json(FAILED, { status: 500 });
-      }
       return Response.json({ ok: true });
     }
 
     return Response.json(FAILED, { status: 400 });
   } catch (err) {
-    console.error("inquiry API error", err);
-    return Response.json(FAILED, { status: 400 });
+    console.error("Wix CMS inquiry error", err);
+    return Response.json(FAILED, { status: 500 });
   }
 };

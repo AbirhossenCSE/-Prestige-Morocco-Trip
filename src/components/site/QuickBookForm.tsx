@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitBooking } from "@/lib/inquiries.functions";
@@ -17,8 +16,7 @@ export function QuickBookForm({ service }: { service: string }) {
   const [date, setDate] = useState("");
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const send = useServerFn(submitBooking);
-  const inquiry = useInquiry<BookingInput>(send);
+  const inquiry = useInquiry<BookingInput>(submitBooking);
 
   if (inquiry.done) {
     return (
