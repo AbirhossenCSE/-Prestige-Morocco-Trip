@@ -20,6 +20,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Astro & Wix build caches
+.astro/
+.wix/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

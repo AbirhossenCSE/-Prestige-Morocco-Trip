@@ -160,9 +160,16 @@ function SearchBox({ onDone }: { onDone: () => void }) {
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activePathname = mounted ? pathname : "";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -242,7 +249,7 @@ export function SiteHeader() {
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-6">
               {NAV.map((item) => (
-                <DesktopItem key={item.to} item={item} pathname={pathname} />
+                <DesktopItem key={item.to} item={item} pathname={activePathname} />
               ))}
             </ul>
           </nav>
@@ -291,7 +298,7 @@ export function SiteHeader() {
           <nav aria-label="Mobile" className="container-site py-4">
             <ul className="divide-y divide-border">
               {NAV.map((item) => {
-                const active = isActive(pathname, item);
+                const active = isActive(activePathname, item);
                 const isOpen = expanded === item.to;
                 return (
                   <li key={item.to}>

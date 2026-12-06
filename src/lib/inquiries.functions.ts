@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import type { z } from "zod";
 import { bookingSchema, contactSchema } from "./inquiry-schema";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -7,48 +7,36 @@ const FAILED: Result = {
   error: "We could not save your request. Please try again or contact us by phone or WhatsApp.",
 };
 
-export const submitBooking = createServerFn({ method: "POST" })
-  .inputValidator((d) => bookingSchema.parse(d))
-  .handler(async ({ data }): Promise<Result> => {
-    if (data.website) return { ok: true };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("booking_requests").insert({
-      kind: data.kind,
-      service: data.service,
-      travel_date: data.travelDate ?? null,
-      adults: data.adults,
-      children: data.children,
-      pickup_location: data.pickup || null,
-      dropoff_location: data.dropoff || null,
-      full_name: data.fullName,
-      email: data.email,
-      phone: data.phone,
-      country: data.country || null,
-      message: data.message || null,
-      details: data.details ?? {},
+async function postInquiry(type: "booking" | "contact", data: unknown): Promise<Result> {
+  try {
+    const res = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, data }),
     });
-    if (error) {
-      console.error("booking_requests insert failed", error.message);
-      return FAILED;
-    }
-    return { ok: true };
-  });
+    const json = (await res.json()) as Result;
+    return json;
+  } catch {
+    return FAILED;
+  }
+}
 
-export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((d) => contactSchema.parse(d))
-  .handler(async ({ data }): Promise<Result> => {
-    if (data.website) return { ok: true };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
-      full_name: data.fullName,
-      email: data.email,
-      phone: data.phone || null,
-      subject: data.subject || null,
-      message: data.message,
-    });
-    if (error) {
-      console.error("contact_submissions insert failed", error.message);
-      return FAILED;
-    }
-    return { ok: true };
-  });
+export async function submitBooking({
+  data,
+}: {
+  data: z.input<typeof bookingSchema>;
+}): Promise<Result> {
+  const parsed = bookingSchema.parse(data);
+  if (parsed.website) return { ok: true };
+  return postInquiry("booking", parsed);
+}
+
+export async function submitContact({
+  data,
+}: {
+  data: z.input<typeof contactSchema>;
+}): Promise<Result> {
+  const parsed = contactSchema.parse(data);
+  if (parsed.website) return { ok: true };
+  return postInquiry("contact", parsed);
+}
